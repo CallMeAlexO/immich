@@ -6720,7 +6720,7 @@ export function updatePerson({ id, personUpdateDto }: {
     })));
 }
 /**
- * Merge people
+ * Merge people (legacy)
  */
 export function mergePersonLegacy({ id, mergePersonDto }: {
     id: string;
@@ -7818,7 +7818,7 @@ export function upsertTags({ tagUpsertDto }: {
     })));
 }
 /**
- * Untag assets
+ * Bulk untag assets
  */
 export function bulkUntagAssets({ tagBulkAssetsDto }: {
     tagBulkAssetsDto: TagBulkAssetsDto;
@@ -7833,7 +7833,7 @@ export function bulkUntagAssets({ tagBulkAssetsDto }: {
     })));
 }
 /**
- * Tag assets
+ * Bulk tag assets
  */
 export function bulkTagAssets({ tagBulkAssetsDto }: {
     tagBulkAssetsDto: TagBulkAssetsDto;
@@ -8522,7 +8522,7 @@ export function getWorkflowLogs({ before, id, limit, result }: {
     }));
 }
 /**
- * Retrieve a workflow
+ * Retrieve a workflow for sharing
  */
 export function getWorkflowForShare({ id }: {
     id: string;

@@ -69,7 +69,7 @@ export class WorkflowController {
   @Get(':id/share')
   @Authenticated({ permission: Permission.WorkflowRead })
   @Endpoint({
-    summary: 'Retrieve a workflow',
+    summary: 'Retrieve a workflow for sharing',
     description: 'Retrieve a workflow details without ids, default values, etc.',
     history: HistoryBuilder.v3(),
   })

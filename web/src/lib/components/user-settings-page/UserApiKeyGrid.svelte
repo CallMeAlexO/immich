@@ -1,6 +1,9 @@
 <script lang="ts">
-  import { Permission } from '@immich/sdk';
-  import { Checkbox, Label } from '@immich/ui';
+  import { Permission, permissionSummaries } from '@immich/sdk';
+  import { Checkbox, IconButton, Label } from '@immich/ui';
+  import { mdiChevronDown, mdiChevronUp } from '@mdi/js';
+  import { t } from 'svelte-i18n';
+  import { SvelteSet } from 'svelte/reactivity';
 
   interface Props {
     title: string;
@@ -13,6 +16,8 @@
   let { title, subItems, selectedItems, handleSelectItems, handleDeselectItems }: Props = $props();
 
   let selectAllSubItems = $derived(subItems.filter((item) => selectedItems.includes(item)).length === subItems.length);
+
+  const expandedItems = new SvelteSet<Permission>();
 
   const handleSelectAllSubItems = () => {
     if (selectAllSubItems) {
@@ -41,9 +46,9 @@
     />
     <Label label={title} for="permission-{title}" class="font-mono text-lg text-primary" />
   </div>
-  <div class="mx-6 mt-3 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+  <div class="mx-6 mt-3 grid grid-cols-1 items-start gap-2 md:grid-cols-2 lg:grid-cols-3">
     {#each subItems as item (item)}
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <Checkbox
           id="permission-{item}"
           size="tiny"
@@ -51,6 +56,25 @@
           onCheckedChange={() => handleToggleItem(item)}
         />
         <Label label={item} for="permission-{item}" class="font-mono text-sm" />
+        {#if permissionSummaries[item]}
+          <IconButton
+            icon={expandedItems.has(item) ? mdiChevronUp : mdiChevronDown}
+            size="small"
+            variant="ghost"
+            shape="round"
+            color="secondary"
+            aria-label={$t('details')}
+            aria-expanded={expandedItems.has(item)}
+            onclick={() => (expandedItems.has(item) ? expandedItems.delete(item) : expandedItems.add(item))}
+          />
+        {/if}
+        {#if expandedItems.has(item)}
+          <ul class="ms-6 w-full list-disc ps-4 text-xs text-gray-500 dark:text-gray-400">
+            {#each permissionSummaries[item] ?? [] as summary (summary)}
+              <li>{summary}</li>
+            {/each}
+          </ul>
+        {/if}
       </div>
     {/each}
   </div>

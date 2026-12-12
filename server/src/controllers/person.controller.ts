@@ -207,7 +207,7 @@ export class PersonController {
   @Authenticated({ permission: Permission.PersonMerge })
   @HttpCode(HttpStatus.OK)
   @Endpoint({
-    summary: 'Merge people',
+    summary: 'Merge people (legacy)',
     description: 'Merge a list of people into the person specified in the path parameter.',
     history: new HistoryBuilder()
       .added('v1')

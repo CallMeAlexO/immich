@@ -59,7 +59,7 @@ export class TagController {
   @Put('assets')
   @Authenticated({ permission: Permission.TagAsset })
   @Endpoint({
-    summary: 'Tag assets',
+    summary: 'Bulk tag assets',
     description: 'Add multiple tags to multiple assets in a single request.',
     history: new HistoryBuilder().added('v1').beta('v1').stable('v2'),
   })
@@ -70,7 +70,7 @@ export class TagController {
   @Delete('assets')
   @Authenticated({ permission: Permission.TagAsset })
   @Endpoint({
-    summary: 'Untag assets',
+    summary: 'Bulk untag assets',
     description: 'Remove multiple tags from multiple assets in a single request.',
     history: HistoryBuilder.v4().stable('v4.0.0'),
   })
